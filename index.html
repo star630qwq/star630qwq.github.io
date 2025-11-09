@@ -1,602 +1,185 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>个人自我介绍 | 李明</title>
-  <!-- 引入Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 引入Font Awesome图标 -->
-  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-  <!-- 配置Tailwind自定义主题 -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#3B82F6',
-            secondary: '#10B981',
-            accent: '#8B5CF6',
-            dark: '#1E293B',
-            light: '#F8FAFC'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      }
-    }
-  </script>
-  <!-- 自定义工具类 -->
-  <style type="text/tailwindcss">
-    @layer utilities {
-      .text-shadow {
-        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      }
-      .bg-gradient {
-        background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
-      }
-      .card-hover {
-        transition: all 0.3s ease;
-      }
-      .card-hover:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-      }
-    }
-  </style>
-  <style>
-    /* 全局样式 */
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      background-color: #FAFAFA;
-    }
-    /* 动画效果 */
-    .fade-in {
-      animation: fadeIn 0.8s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* 进度条样式 */
-    .progress-bar {
-      height: 8px;
-      border-radius: 4px;
-      background-color: #E2E8F0;
-      overflow: hidden;
-    }
-    .progress-value {
-      height: 100%;
-      border-radius: 4px;
-      transition: width 1s ease-in-out;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音mad部的星辰 | 个人主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'ZCOOL KuaiLe', sans-serif;
+            background-color: #0f172a;
+            background-image: url('https://youke1.picui.cn/s1/2025/11/09/691030e90cc10.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+        .card {
+            background-color: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid #1e40af;
+            box-shadow: 0 8px 32px rgba(14, 55, 197, 0.2);
+        }
+        .neon-text {
+            text-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.25);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #3b82f6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #1e293b;
+        }
+    </style>
 </head>
-<body class="font-sans text-dark">
-  <!-- 导航栏 -->
-  <nav id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
-    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-      <a href="#" class="text-xl font-bold text-primary flex items-center">
-        <i class="fa fa-user-circle mr-2"></i>
-        <span>李明</span>
-      </a>
-      <!-- 桌面端导航 -->
-      <div class="hidden md:flex space-x-8">
-        <a href="#about" class="text-gray-600 hover:text-primary transition-colors">关于我</a>
-        <a href="#skills" class="text-gray-600 hover:text-primary transition-colors">技能</a>
-        <a href="#education" class="text-gray-600 hover:text-primary transition-colors">教育</a>
-        <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">联系我</a>
-      </div>
-      <!-- 移动端菜单按钮 -->
-      <button id="menuBtn" class="md:hidden text-gray-600 focus:outline-none">
-        <i class="fa fa-bars text-xl"></i>
-      </button>
-    </div>
-    <!-- 移动端导航菜单 -->
-    <div id="mobileMenu" class="md:hidden hidden bg-white shadow-md">
-      <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
-        <a href="#about" class="text-gray-600 hover:text-primary py-2 transition-colors">关于我</a>
-        <a href="#skills" class="text-gray-600 hover:text-primary py-2 transition-colors">技能</a>
-        <a href="#education" class="text-gray-600 hover:text-primary py-2 transition-colors">教育</a>
-        <a href="#contact" class="text-gray-600 hover:text-primary py-2 transition-colors">联系我</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- 英雄区域 -->
-  <header class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient text-white">
-    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
-      <div class="md:w-1/2 fade-in">
-        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow mb-4">
-          你好，我是 <span class="text-yellow-300">李明</span>
-        </h1>
-        <p class="text-[clamp(1rem,2vw,1.25rem)] opacity-90 mb-8 max-w-lg">
-          前端开发工程师 | 热爱创造优雅、高效的用户体验 | 专注于现代Web技术
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#contact" class="bg-white text-primary px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors shadow-lg">
-            联系我
-          </a>
-          <a href="#skills" class="bg-transparent border-2 border-white px-6 py-3 rounded-lg font-medium hover:bg-white/10 transition-colors">
-            查看技能
-          </a>
+<body class="text-gray-200 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="sticky top-0 z-50 card rounded-b-xl px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <i class="fa fa-music text-2xl text-blue-400"></i>
+            <h1 class="text-xl md:text-2xl font-bold neon-text text-blue-400">Personal Profile</h1>
         </div>
-      </div>
-      <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center fade-in" style="animation-delay: 0.3s">
-        <div class="relative">
-          <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
-            <img src="https://picsum.photos/id/1012/400/400" alt="个人照片" class="w-full h-full object-cover">
-          </div>
-          <div class="absolute -bottom-4 -right-4 bg-secondary rounded-full w-16 h-16 flex items-center justify-center shadow-lg">
-            <i class="fa fa-code text-2xl"></i>
-          </div>
+        <div class="flex gap-6">
+            <a href="#profile" class="hover:text-blue-400 transition-colors"><i class="fa fa-user mr-1"></i> 关于我</a>
+            <a href="#style" class="hover:text-blue-400 transition-colors"><i class="fa fa-paint-brush mr-1"></i> 初衷</a>
+            <a href="#links" class="hover:text-blue-400 transition-colors"><i class="fa fa-link mr-1"></i> 关注我</a>
         </div>
-      </div>
-    </div>
-  </header>
+    </nav>
 
-  <!-- 关于我 -->
-  <section id="about" class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-12 fade-in">
-        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">关于我</h2>
-        <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
-      </div>
-      <div class="max-w-3xl mx-auto grid md:grid-cols-2 gap-8 items-center fade-in" style="animation-delay: 0.2s">
-        <div class="order-2 md:order-1">
-          <h3 class="text-xl font-semibold mb-4">前端开发工程师 & 交互设计师</h3>
-          <p class="text-gray-600 mb-4">
-            拥有3年前端开发经验，专注于构建响应式、高性能的Web应用。擅长使用HTML5、CSS3、JavaScript及现代前端框架（React、Vue）进行开发。
-          </p>
-          <p class="text-gray-600 mb-6">
-            我热爱编程，热衷于学习新技术，注重代码质量和用户体验。在工作中，我善于与设计师、产品经理和后端开发人员协作，共同打造优秀的产品。
-          </p>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="flex items-center">
-              <i class="fa fa-calendar text-primary mr-2"></i>
-              <span>1995年出生</span>
-            </div>
-            <div class="flex items-center">
-              <i class="fa fa-map-marker text-primary mr-2"></i>
-              <span>北京市</span>
-            </div>
-            <div class="flex items-center">
-              <i class="fa fa-envelope text-primary mr-2"></i>
-              <span>liming@example.com</span>
-            </div>
-            <div class="flex items-center">
-              <i class="fa fa-phone text-primary mr-2"></i>
-              <span>138-xxxx-xxxx</span>
-            </div>
-          </div>
+    <!-- 主视觉区域 -->
+    <header class="py-20 md:py-32 px-6 flex flex-col items-center text-center">
+        <div class="card rounded-full w-40 h-40 md:w-56 md:h-56 flex items-center justify-center mb-8 border-4 border-blue-800">
+            <img src="https://youke1.picui.cn/s1/2025/11/09/69103195a3d08.jpg" alt="头像" class="rounded-full w-32 h-32 md:w-48 md:h-48 object-cover border-2 border-blue-900">
         </div>
-        <div class="order-1 md:order-2">
-          <div class="relative">
-            <img src="https://picsum.photos/id/180/600/400" alt="工作场景" class="w-full h-auto rounded-xl shadow-xl">
-            <div class="absolute -bottom-5 -left-5 bg-accent text-white p-4 rounded-lg shadow-lg">
-              <p class="font-medium">3+ 年开发经验</p>
-              <p class="text-sm opacity-90">10+ 成功项目</p>
-            </div>
-          </div>
+        <h2 class="text-3xl md:text-5xl font-bold mb-4 neon-text text-blue-400">音mad部的星辰</h2>
+        <p class="text-xl md:text-2xl text-gray-400 mb-8">一位普通的音MADer</p>
+        <div class="flex gap-4 flex-wrap justify-center">
+            <span class="px-4 py-2 rounded-full bg-blue-900/50 text-blue-300 text-sm">喜欢唱</span>
+            <span class="px-4 py-2 rounded-full bg-indigo-900/50 text-indigo-300 text-sm">跳</span>
+            <span class="px-4 py-2 rounded-full bg-sky-900/50 text-sky-300 text-sm">rap</span>
+            <span class="px-4 py-2 rounded-full bg-teal-900/50 text-teal-300 text-sm">篮球</span>
         </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- 技能展示 -->
-  <section id="skills" class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-12 fade-in">
-        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">我的技能</h2>
-        <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
-        <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
-          专注于现代Web技术栈，不断学习和实践前沿技术，提升开发效率和产品质量
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in" style="animation-delay: 0.2s">
-        <!-- 技能卡片1 -->
-        <div class="bg-white rounded-xl shadow-md p-6 card-hover">
-          <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-            <i class="fa fa-html5 text-primary text-2xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold mb-3">前端基础</h3>
-          <div class="space-y-4">
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">HTML5</span>
-                <span class="text-sm">95%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-primary" style="width: 95%"></div>
-              </div>
+    <!-- 关于我 -->
+    <section id="profile" class="py-16 px-6">
+        <div class="max-w-3xl mx-auto card rounded-2xl p-8 md:p-10">
+            <h3 class="text-2xl font-bold mb-6 flex items-center text-blue-400">
+                <i class="fa fa-user-circle mr-3"></i> 关于我
+            </h3>
+            <div class="space-y-4 text-gray-300">
+                <p>我是音mad部的星辰。想必有大多数人都知道我是谁了。</p>
+                <p>我接触音MAD已有4~5年，从什么都不懂的萌新成为了人尽皆知的音MADer。</p>
             </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">CSS3/Tailwind</span>
-                <span class="text-sm">90%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-primary" style="width: 90%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">JavaScript(ES6+)</span>
-                <span class="text-sm">85%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-primary" style="width: 85%"></div>
-              </div>
-            </div>
-          </div>
         </div>
+    </section>
 
-        <!-- 技能卡片2 -->
-        <div class="bg-white rounded-xl shadow-md p-6 card-hover">
-          <div class="w-14 h-14 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
-            <i class="fa fa-react text-secondary text-2xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold mb-3">前端框架</h3>
-          <div class="space-y-4">
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">React</span>
-                <span class="text-sm">88%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-secondary" style="width: 88%"></div>
-              </div>
+    <!-- 创作风格 -->
+    <section id="style" class="py-16 px-6">
+        <div class="max-w-3xl mx-auto card rounded-2xl p-8 md:p-10">
+            <h3 class="text-2xl font-bold mb-6 flex items-center text-blue-400">
+                <i class="fa fa-paint-brush mr-3"></i> 做音MAD的初衷
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col items-center text-center p-4 rounded-xl bg-blue-900/30">
+                    <div class="w-16 h-16 rounded-full bg-blue-800/50 flex items-center justify-center mb-4">
+                        <i class="fa fa-music text-2xl text-blue-400"></i>
+                    </div>
+                    <h4 class="font-bold mb-2 text-blue-300">了解音mad的魅力所在</h4>
+                    <p class="text-gray-400 text-sm">音mad不仅是用素材以及调音做出作品，而是在于作品的内涵。</p>
+                </div>
+                <div class="flex flex-col items-center text-center p-4 rounded-xl bg-indigo-900/30">
+                    <div class="w-16 h-16 rounded-full bg-indigo-800/50 flex items-center justify-center mb-4">
+                        <i class="fa fa-lightbulb-o text-2xl text-indigo-400"></i>
+                    </div>
+                    <h4 class="font-bold mb-2 text-indigo-300">发展爱好、特长</h4>
+                    <p class="text-gray-400 text-sm">做音mad相当于多了一个独特的爱好。</p>
+                </div>
             </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">Vue.js</span>
-                <span class="text-sm">80%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-secondary" style="width: 80%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">Next.js</span>
-                <span class="text-sm">75%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-secondary" style="width: 75%"></div>
-              </div>
-            </div>
-          </div>
         </div>
+    </section>
 
-        <!-- 技能卡片3 -->
-        <div class="bg-white rounded-xl shadow-md p-6 card-hover">
-          <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
-            <i class="fa fa-tools text-accent text-2xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold mb-3">工具与其他</h3>
-          <div class="space-y-4">
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">Git/GitHub</span>
-                <span class="text-sm">90%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-accent" style="width: 90%"></div>
-              </div>
+    <!-- 链接区域 -->
+    <section id="links" class="py-16 px-6 bg-gray-900/70">
+        <div class="max-w-3xl mx-auto card rounded-2xl p-8 md:p-10">
+            <h3 class="text-2xl font-bold mb-8 flex items-center text-blue-400">
+                <i class="fa fa-link mr-3"></i> 关注我
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="https://space.bilibili.com/498282232" class="flex flex-col items-center p-4 rounded-xl hover:bg-blue-900/20 transition-colors">
+                    <img src="https://www.bilibili.com/favicon.ico" alt="哔哩哔哩" class="w-10 h-10 mb-3">
+                    <span class="text-gray-300">哔哩哔哩</span>
+                </a>
+                <a href="https://www.youtube.com/@tss0630" class="flex flex-col items-center p-4 rounded-xl hover:bg-blue-900/20 transition-colors">
+                    <i class="fa fa-youtube-play text-3xl text-red-500 mb-3"></i>
+                    <span class="text-gray-300">YouTube</span>
+                </a>
+                <a href="https://x.com/star_otomads" class="flex flex-col items-center p-4 rounded-xl hover:bg-blue-900/20 transition-colors">
+                    <i class="fa fa-twitter text-3xl text-blue-400 mb-3"></i>
+                    <span class="text-gray-300">Twitter</span>
+                </a>
+                <a href="https://discordapp.com/users/bilibili_star#6100" class="flex flex-col items-center p-4 rounded-xl hover:bg-blue-900/20 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-discord" viewBox="0 0 16 16">
+  <path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"/>
+</svg>
+                    <span class="text-gray-300">Discord</span>
+                </a>
             </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">UI/UX设计</span>
-                <span class="text-sm">70%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-accent" style="width: 70%"></div>
-              </div>
+            <div class="mt-10 p-6 rounded-xl bg-blue-900/30 border border-blue-800">
+                <h4 class="font-bold mb-3 text-blue-300">联系我</h4>
+                <p class="text-gray-400 mb-4">欢迎同好交流素材、探讨技术。</p>
+                <a href="mailto:star233_bilibili@outlook.com" class="inline-flex items-center text-blue-400 hover:underline">
+                    <i class="fa fa-envelope mr-2"></i> star233_bilibili@outlook.com
+                </a>
             </div>
-            <div>
-              <div class="flex justify-between mb-1">
-                <span class="text-sm font-medium">Node.js</span>
-                <span class="text-sm">65%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-value bg-accent" style="width: 65%"></div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 教育背景 -->
-  <section id="education" class="py-16 bg-white">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-12 fade-in">
-        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">教育背景</h2>
-        <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
-      </div>
+    <!-- 页脚 -->
+    <footer class="py-8 px-6 text-center text-gray-500 text-sm">
+        <p>© 2025 音MAD部的星辰</p>
+        <p class="mt-2">音MAD万岁！音MAD万岁！音MAD万万岁！</p>
+    </footer>
 
-      <div class="max-w-3xl mx-auto fade-in" style="animation-delay: 0.2s">
-        <!-- 时间线 -->
-        <div class="relative">
-          <!-- 时间线竖线 -->
-          <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform md:-translate-x-1/2"></div>
+    <!-- 回到顶部按钮 -->
+    <a href="#" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-500 transition-colors shadow-lg">
+        <i class="fa fa-arrow-up"></i>
+    </a>
 
-          <!-- 教育项目1 -->
-          <div class="relative mb-12 flex flex-col md:flex-row">
-            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
-              <h3 class="text-xl font-semibold mb-1">计算机科学与技术</h3>
-              <p class="text-primary font-medium mb-2">北京大学</p>
-              <p class="text-gray-600">硕士学位 | GPA: 3.8/4.0</p>
-              <p class="text-gray-500 text-sm mt-2">
-                主修课程：Web开发、数据结构与算法、人工智能、数据库系统、人机交互设计
-              </p>
-            </div>
-            <div class="md:w-1/2 md:pl-12 order-1 md:order-2 flex justify-start md:justify-start mb-4 md:mb-0">
-              <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center z-10 shadow-md">
-                <i class="fa fa-graduation-cap text-white text-sm"></i>
-              </div>
-              <div class="ml-4 pt-1">
-                <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">2018 - 2021</span>
-              </div>
-            </div>
-          </div>
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
 
-          <!-- 教育项目2 -->
-          <div class="relative mb-12 flex flex-col md:flex-row">
-            <div class="md:w-1/2 md:pl-12 order-2">
-              <h3 class="text-xl font-semibold mb-1">计算机应用技术</h3>
-              <p class="text-primary font-medium mb-2">北京邮电大学</p>
-              <p class="text-gray-600">学士学位 | GPA: 3.7/4.0</p>
-              <p class="text-gray-500 text-sm mt-2">
-                主修课程：计算机网络、操作系统、编程语言、软件工程、数字图像处理
-              </p>
-            </div>
-            <div class="md:w-1/2 md:pr-12 order-1 flex justify-start md:justify-end mb-4 md:mb-0">
-              <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center z-10 shadow-md">
-                <i class="fa fa-university text-white text-sm"></i>
-              </div>
-              <div class="mr-4 pt-1">
-                <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">2014 - 2018</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 教育项目3 -->
-          <div class="relative flex flex-col md:flex-row">
-            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
-              <h3 class="text-xl font-semibold mb-1">Web前端开发专项课程</h3>
-              <p class="text-primary font-medium mb-2">前端技术学院</p>
-              <p class="text-gray-600">专业认证 | 优秀毕业生</p>
-              <p class="text-gray-500 text-sm mt-2">
-                学习内容：React高级开发、Vue生态系统、移动端开发、性能优化、工程化实践
-              </p>
-            </div>
-            <div class="md:w-1/2 md:pl-12 order-1 md:order-2 flex justify-start md:justify-start mb-4 md:mb-0">
-              <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center z-10 shadow-md">
-                <i class="fa fa-certificate text-white text-sm"></i>
-              </div>
-              <div class="ml-4 pt-1">
-                <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">2020</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 联系我 -->
-  <section id="contact" class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-12 fade-in">
-        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">联系我</h2>
-        <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
-        <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
-          如果你有项目合作、工作机会或其他问题，欢迎随时联系我
-        </p>
-      </div>
-
-      <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 fade-in" style="animation-delay: 0.2s">
-        <!-- 联系信息 -->
-        <div class="bg-white rounded-xl shadow-md p-6">
-          <h3 class="text-xl font-semibold mb-6">联系方式</h3>
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <i class="fa fa-envelope text-primary"></i>
-              </div>
-              <div>
-                <h4 class="font-medium mb-1">电子邮箱</h4>
-                <p class="text-gray-600">liming@example.com</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <i class="fa fa-phone text-primary"></i>
-              </div>
-              <div>
-                <h4 class="font-medium mb-1">电话号码</h4>
-                <p class="text-gray-600">138-xxxx-xxxx</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <i class="fa fa-map-marker text-primary"></i>
-              </div>
-              <div>
-                <h4 class="font-medium mb-1">所在地</h4>
-                <p class="text-gray-600">北京市海淀区</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-8">
-            <h4 class="font-medium mb-4">社交媒体</h4>
-            <div class="flex space-x-4">
-              <a href="#" class="w-10 h-10 bg-[#1DA1F2]/10 rounded-full flex items-center justify-center text-[#1DA1F2] hover:bg-[#1DA1F2]/20 transition-colors">
-                <i class="fa fa-twitter"></i>
-              </a>
-              <a href="#" class="w-10 h-10 bg-[#0A66C2]/10 rounded-full flex items-center justify-center text-[#0A66C2] hover:bg-[#0A66C2]/20 transition-colors">
-                <i class="fa fa-linkedin"></i>
-              </a>
-              <a href="#" class="w-10 h-10 bg-[#171515]/10 rounded-full flex items-center justify-center text-[#171515] hover:bg-[#171515]/20 transition-colors">
-                <i class="fa fa-github"></i>
-              </a>
-              <a href="#" class="w-10 h-10 bg-[#E4405F]/10 rounded-full flex items-center justify-center text-[#E4405F] hover:bg-[#E4405F]/20 transition-colors">
-                <i class="fa fa-instagram"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 联系表单 -->
-        <div class="bg-white rounded-xl shadow-md p-6">
-          <h3 class="text-xl font-semibold mb-6">发送消息</h3>
-          <form>
-            <div class="mb-4">
-              <label for="name" class="block text-gray-700 mb-2">姓名</label>
-              <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入您的姓名">
-            </div>
-            <div class="mb-4">
-              <label for="email" class="block text-gray-700 mb-2">电子邮箱</label>
-              <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入您的电子邮箱">
-            </div>
-            <div class="mb-4">
-              <label for="message" class="block text-gray-700 mb-2">消息内容</label>
-              <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="请输入您想对我说的话"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-md">
-              发送消息
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 页脚 -->
-  <footer class="bg-dark text-white py-8">
-    <div class="container mx-auto px-4">
-      <div class="flex flex-col md:flex-row justify-between items-center">
-        <div class="mb-4 md:mb-0">
-          <p class="text-gray-400">&copy; 2024 李明. 保留所有权利.</p>
-        </div>
-        <div class="flex space-x-6">
-          <a href="#about" class="text-gray-400 hover:text-white transition-colors">关于我</a>
-          <a href="#skills" class="text-gray-400 hover:text-white transition-colors">技能</a>
-          <a href="#education" class="text-gray-400 hover:text-white transition-colors">教育</a>
-          <a href="#contact" class="text-gray-400 hover:text-white transition-colors">联系我</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 返回顶部按钮 -->
-  <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
-    <i class="fa fa-arrow-up"></i>
-  </button>
-
-  <!-- JavaScript -->
-  <script>
-    // 移动端菜单切换
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-      menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
-        ? '<i class="fa fa-bars text-xl"></i>' 
-        : '<i class="fa fa-times text-xl"></i>';
-    });
-
-    // 导航栏滚动效果
-    const navbar = document.getElementById('navbar');
-    const backToTop = document.getElementById('backToTop');
-    
-    window.addEventListener('scroll', () => {
-      // 导航栏滚动样式变化
-      if (window.scrollY > 50) {
-        navbar.classList.add('py-2', 'shadow');
-        navbar.classList.remove('py-3', 'shadow-sm');
-      } else {
-        navbar.classList.add('py-3', 'shadow-sm');
-        navbar.classList.remove('py-2', 'shadow');
-      }
-      
-      // 返回顶部按钮显示/隐藏
-      if (window.scrollY > 300) {
-        backToTop.classList.remove('opacity-0', 'invisible');
-        backToTop.classList.add('opacity-100', 'visible');
-      } else {
-        backToTop.classList.add('opacity-0', 'invisible');
-        backToTop.classList.remove('opacity-100', 'visible');
-      }
-    });
-
-    // 返回顶部功能
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    });
-
-    // 平滑滚动到锚点
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        
-        // 关闭移动端菜单
-        if (!mobileMenu.classList.contains('hidden')) {
-          mobileMenu.classList.add('hidden');
-          menuBtn.innerHTML = '<i class="fa fa-bars text-xl"></i>';
-        }
-        
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          const navbarHeight = navbar.offsetHeight;
-          const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
-          
-          window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
-
-    // 进度条动画
-    const observerOptions = {
-      threshold: 0.5
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const progressBars = entry.target.querySelectorAll('.progress-value');
-          progressBars.forEach(bar => {
-            const width = bar.style.width;
-            bar.style.width = '0';
-            setTimeout(() => {
-              bar.style.width = width;
-            }, 100);
-          });
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.card-hover').forEach(card => {
-      observer.observe(card);
-    });
-  </script>
+        // 回到顶部按钮逻辑
+        const backToTopButton = document.querySelector('a[href="#"]:last-of-type');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0');
+                backToTopButton.classList.add('opacity-100');
+            } else {
+                backToTopButton.classList.remove('opacity-100');
+                backToTopButton.classList.add('opacity-0');
+            }
+        });
+    </script>
 </body>
 </html>
